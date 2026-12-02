@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: faculty_mysql_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_123
+      MYSQL_DATABASE: faculty_db
+      MYSQL_USER: faculty_user
+      MYSQL_PASSWORD: faculty_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "faculty_user", "-pfaculty_pass"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: faculty_backend_api
+    restart: always
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=prj131-faculty-production-secret-key-2026
+      - JWT_SECRET_KEY=prj131-jwt-production-secret-key-2026
+      - DATABASE_URL=mysql+pymysql://faculty_user:faculty_pass@db:3306/faculty_db
+      - MYSQL_USER=faculty_user
+      - MYSQL_PASSWORD=faculty_pass
+      - MYSQL_HOST=db
+      - MYSQL_PORT=3306
+      - MYSQL_DATABASE=faculty_db
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/ml:/app/ml
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "flask init-db &&
+             flask seed-db &&
+             flask train-ml &&
+             gunicorn --bind 0.0.0.0:5000 --workers 3 --timeout 120 'backend.app:create_app()'"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: faculty_frontend_ui
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:

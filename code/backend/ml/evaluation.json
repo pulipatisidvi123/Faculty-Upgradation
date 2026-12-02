@@ -1,0 +1,47 @@
+{
+  "selected_model": "Decision Tree",
+  "feature_columns": [
+    "teaching_score",
+    "research_score",
+    "training_score",
+    "activity_score",
+    "avg_skill_level",
+    "experience_years",
+    "training_hours",
+    "research_outputs",
+    "student_feedback"
+  ],
+  "metrics_comparison": {
+    "Random Forest": {
+      "accuracy": 0.9958,
+      "precision": 0.9918,
+      "recall": 0.9958,
+      "f1_score": 0.9938,
+      "cv_f1_mean": 0.9811,
+      "cv_f1_std": 0.0124
+    },
+    "Decision Tree": {
+      "accuracy": 0.9958,
+      "precision": 0.9979,
+      "recall": 0.9958,
+      "f1_score": 0.9965,
+      "cv_f1_mean": 0.9822,
+      "cv_f1_std": 0.0057
+    },
+    "Logistic Regression": {
+      "accuracy": 0.7417,
+      "precision": 0.7396,
+      "recall": 0.7417,
+      "f1_score": 0.7396,
+      "cv_f1_mean": 0.7741,
+      "cv_f1_std": 0.0284
+    }
+  },
+  "dataset_info": {
+    "total_samples": 1200,
+    "train_samples": 960,
+    "test_samples": 240,
+    "is_synthetic": true,
+    "disclaimer": "Benchmark synthetic dataset generated using realistic empirical faculty distributions."
+  }
+}

@@ -1,0 +1,26 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.env
+backend/uploads/*
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.vite/
+
+# OS / IDE / Office temp files
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
