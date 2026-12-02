@@ -18,7 +18,7 @@ An integrated full-stack web platform and machine-learning analytics system for 
 | :--- | :--- |
 | [`code/`](./code) | Full-stack application (**React 18 + Vite + Tailwind + Chart.js** frontend, **Flask 3 + SQLAlchemy + JWT RBAC + Scikit-Learn** backend, documentation, Docker & batch runners) |
 | [`report/`](./report) | Final Project Report (`Faculty_Upgradation_Platform_Project_Report_Updated.docx`) |
-| [`ppt/`](./ppt) | Project Review Presentation (`SIDVI_REVIEW_3.pptx`) |
+| [`ppt/`](./ppt) | Final Viva Project Presentation (`131.pptx`) |
 | [`ieee-paper/`](./ieee-paper) | IEEE Conference Research Paper (`Faculty_Upgradation_Platform_IEEE_Paper.pdf`) |
 
 ---
